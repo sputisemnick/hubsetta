@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setta Hub — Creative Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="12" fill="#13154f"/>
+      <path fill="#ffa300" fill-rule="evenodd" d="M21.3,43.4c-5.3-1.6-6.2-7.6-1.95-9.3,1.25-.5,2.66-.45,3.92.02,5.46,2.03,10.5,5.86,15.72,8.39,8.33,3.82,2.11,8.57-3.02,11.36-.85.46-1.67.96-2.48,1.48-1.38.9-3.29,2.09-3.55,1.95-.48-.25.07-1.68.19-2.08,1.81-6.93-3.65-9.06-8.84-11.8Z"/>
+      <path fill="#ffa300" fill-rule="evenodd" d="M80.3,58.3c5.16,3.11,6.2,7.67,1.91,9.35-1.21.47-2.55.45-3.77.002-5.5-2.02-10.57-5.88-15.83-8.43-8.37-3.84-2.05-8.62,3.09-11.4.82-.44,1.61-.92,2.39-1.42,1.39-.89,3.31-2.09,3.56-2.0.54.18-.15,1.91-.24,2.37-1.88,6.23,4.22,9.27,8.89,11.53Z"/>
+      <path fill="#ffa300" fill-rule="evenodd" d="M28.9,73.3c-4.25,3.71-10.02,1.43-9.28-3.1.22-1.35,1.0-2.53,2.08-3.36,4.68-3.65,10.73-6.01,15.73-9.21,7.58-5.06,8.65,2.2,8.47,7.97-.04,1.25-.03,2.49.01,3.74.06,1.61.07,3.54-.2,3.66-.47.21-1.6-1.1-1.9-1.42-5.17-4.91-9.87-1.23-14.91,1.72Z"/>
+      <path fill="#ffa300" fill-rule="evenodd" d="M72.9,28.8c4.8-3.28,9.24-1.63,9.08,2.41-.07,1.6-.87,3.07-2.12,4.07-4.54,3.63-10.39,6.0-15.24,9.18-7.64,5.26-8.47-2.77-8.2-8.63.03-.72.04-1.43.02-2.15-.06-1.64-.14-4.34.07-4.57.37-.42,1.49.98,1.73,1.23,5.03,5.11,9.65,1.5,14.66-1.54Z"/>
+      <path fill="#ffa300" fill-rule="evenodd" d="M43.4,21.1c-.16-5.67,3.79-9.0,7.26-6.14,1.06.87,1.72,2.13,1.89,3.49.76,5.79-.29,12.06-.1,17.88.49,8.99-6.36,5.97-11.2,2.79-1.03-.68-2.09-1.31-3.16-1.93-1.37-.78-2.95-1.73-2.95-1.98,0-.53,1.7-.75,2.11-.85,6.86-1.67,6.14-7.52,6.16-13.26Z"/>
+      <path fill="#ffa300" fill-rule="evenodd" d="M58.8,80.7c.31,7.21-5.5,10.27-8.88,4.14-.67-1.52-.5-4.59-.49-6.32.02-3.55.07-7.1.1-10.64-.22-3.23,1.9-6.61,5.55-5.2,2.22.71,4.89,2.56,6.98,3.75.61.33,4.96,2.57,4.89,3.02-.07.48-1.63.74-2.05.83-6.41,1.17-6.33,8.2-6.02,13.35Z"/>
+    </svg>
+    <div>
+      <div class="sidebar-logo-text">Setta Hub</div>
+      <div class="sidebar-logo-sub">Creative Platform</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">Principal</div>
+  <a class="nav-item active" onclick="navigate('dashboard')">
+    <span class="icon">⚡</span> Dashboard
+  </a>
+  <a class="nav-item" onclick="navigate('calendar')">
+    <span class="icon">📅</span> Calendário
+  </a>
+  <a class="nav-item" onclick="navigate('plan')">
+    <span class="icon">📋</span> Plano de Conteúdo
+  </a>
+
+  <div class="sidebar-section">Criação</div>
+  <a class="nav-item" onclick="navigate('agents')">
+    <span class="icon">🤖</span> Agentes IA
+  </a>
+  <a class="nav-item" onclick="navigate('creation')">
+    <span class="icon">✏️</span> Criar Conteúdo
+  </a>
+  <a class="nav-item" onclick="navigate('references')">
+    <span class="icon">🖼️</span> Referências & Trends
+  </a>
+  <a class="nav-item" onclick="navigate('approval')">
+    <span class="icon">✅</span> Aprovações
+  </a>
+  <a class="nav-item" onclick="navigate('blog')">
+    <span class="icon">✍️</span> Blog
+  </a>
+
+  <div class="sidebar-section">Arquivos</div>
+  <a class="nav-item" onclick="navigate('sharepoint')">
+    <span class="icon">📁</span> SharePoint
+  </a>
+
+  <div class="sidebar-footer">
+    <button class="month-selector" onclick="showMonthModal()">
+      <span id="current-month-label">📅 Abril 2025</span>
+      <span>▾</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-meta" id="topbar-meta">Setta Energia · Abril 2025</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="navigate('agents')">+ Novo conteúdo com IA</button>
+      <button class="btn btn-primary" onclick="showMonthModal()">Trocar mês</button>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div class="page active" id="page-dashboard">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Visão Geral — <span class="text-orange" id="dash-month">Abril 2025</span></div>
+          <div class="section-sub">Performance e status do mês atual</div>
+        </div>
+        <button class="btn btn-ghost" onclick="navigate('plan')">Ver plano completo →</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Criativos no mês</div>
+          <div class="metric-value">12</div>
+          <div class="metric-sub">Meta mensal</div>
+        </div>
+        <div class="metric-card" style="--accent:#22c55e">
+          <div class="metric-label">Entregues</div>
+          <div class="metric-value" id="m-done">0</div>
+          <div class="metric-sub text-success" id="m-done-pct">0% completo</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Pendentes</div>
+          <div class="metric-value metric-accent" id="m-pending">12</div>
+          <div class="metric-sub">Para entregar</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Posts Blog</div>
+          <div class="metric-value">4</div>
+          <div class="metric-sub">Planejados no mês</div>
+        </div>
+      </div>
+
+      <div class="dash-grid-3" style="margin-bottom:1.5rem">
+        <div class="card">
+          <div class="card-title">Progresso por plataforma</div>
+          <div class="progress-item">
+            <div class="progress-row"><span class="progress-label">Meta (Feed/Carrossel)</span><span class="progress-pct" id="pp-meta">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="pf-meta" style="width:0%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-row"><span class="progress-label">Shorts / TikTok</span><span class="progress-pct" id="pp-shorts">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="pf-shorts" style="width:0%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-row"><span class="progress-label">LinkedIn</span><span class="progress-pct" id="pp-linkedin">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="pf-linkedin" style="width:0%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-row"><span class="progress-label">Blog settaenergia.com</span><span class="progress-pct" id="pp-blog">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="pf-blog" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Pilares do mês</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:8px">
+              <span style="font-size:18px">🎯</span>
+              <div><div style="font-size:11px;font-weight:600">Semana 1</div><div style="font-size:10px;color:var(--text-muted)">Quebra de objeção</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:8px">
+              <span style="font-size:18px">💰</span>
+              <div><div style="font-size:11px;font-weight:600">Semana 2</div><div style="font-size:10px;color:var(--text-muted)">Benefício direto</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(56,189,248,0.06);border:1px solid rgba(56,189,248,0.15);border-radius:8px">
+              <span style="font-size:18px">📚</span>
+              <div><div style="font-size:11px;font-weight:600">Semana 3</div><div style="font-size:10px;color:var(--text-muted)">Educação</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,163,0,0.06);border:1px solid rgba(255,163,0,0.15);border-radius:8px">
+              <span style="font-size:18px">❤️</span>
+              <div><div style="font-size:11px;font-weight:600">Semana 4</div><div style="font-size:10px;color:var(--text-muted)">Apelo emocional</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Últimas entregas <span id="recent-count"></span></div>
+        <div id="recent-deliveries" style="font-size:12px;color:var(--text-muted)">Nenhuma entrega registrada ainda. Comece marcando itens no Plano de Conteúdo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CALENDAR ===== -->
+  <div class="page" id="page-calendar">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Calendário — <span class="text-orange" id="cal-month">Abril 2025</span></div>
+          <div class="section-sub">Visão semanal de entregas</div>
+        </div>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-week">
+          <div class="cal-week-header">
+            <div class="cal-week-num">Semana 1</div>
+            <div class="cal-week-dates">31/03 – 06/04</div>
+            <div class="cal-week-theme">🎯 Quebra de objeção</div>
+          </div>
+          <div class="cal-entries">
+            <div class="cal-entry ce-meta"><div class="cal-entry-title">Carrossel — NÃO precisa instalar</div><div class="cal-entry-type">Meta · Feed</div></div>
+            <div class="cal-entry ce-video"><div class="cal-entry-title">Motion 15s — Telhado confuso</div><div class="cal-entry-type">Shorts · TikTok</div></div>
+            <div class="cal-entry ce-linkedin"><div class="cal-entry-title">O mito da complexidade solar</div><div class="cal-entry-type">LinkedIn</div></div>
+            <div class="cal-entry ce-blog"><div class="cal-entry-title">Post Blog #1 · IA + Energia</div><div class="cal-entry-type">settaenergia.com</div></div>
+          </div>
+        </div>
+        <div class="cal-week">
+          <div class="cal-week-header">
+            <div class="cal-week-num">Semana 2</div>
+            <div class="cal-week-dates">07/04 – 13/04</div>
+            <div class="cal-week-theme">💰 Benefício direto</div>
+          </div>
+          <div class="cal-entries">
+            <div class="cal-entry ce-meta"><div class="cal-entry-title">Estático — R$500 → R$400</div><div class="cal-entry-type">Meta · Feed + Stories</div></div>
+            <div class="cal-entry ce-video"><div class="cal-entry-title">Motion 15s — Contador R$</div><div class="cal-entry-type">Shorts · TikTok</div></div>
+            <div class="cal-entry ce-linkedin"><div class="cal-entry-title">Previsibilidade financeira</div><div class="cal-entry-type">LinkedIn</div></div>
+            <div class="cal-entry ce-blog"><div class="cal-entry-title">Post Blog #2 · Geopolítica</div><div class="cal-entry-type">settaenergia.com</div></div>
+          </div>
+        </div>
+        <div class="cal-week">
+          <div class="cal-week-header">
+            <div class="cal-week-num">Semana 3</div>
+            <div class="cal-week-dates">14/04 – 20/04</div>
+            <div class="cal-week-theme">📚 Educação</div>
+          </div>
+          <div class="cal-entries">
+            <div class="cal-entry ce-meta"><div class="cal-entry-title">Carrossel — Passo a passo</div><div class="cal-entry-type">Meta · Feed</div></div>
+            <div class="cal-entry ce-video"><div class="cal-entry-title">Motion 15s — Fluxo didático</div><div class="cal-entry-type">Shorts · TikTok</div></div>
+            <div class="cal-entry ce-linkedin"><div class="cal-entry-title">Crescimento GD no Brasil</div><div class="cal-entry-type">LinkedIn</div></div>
+            <div class="cal-entry ce-blog"><div class="cal-entry-title">Post Blog #3 · Carro elétrico</div><div class="cal-entry-type">settaenergia.com</div></div>
+          </div>
+        </div>
+        <div class="cal-week">
+          <div class="cal-week-header">
+            <div class="cal-week-num">Semana 4</div>
+            <div class="cal-week-dates">22/04 – 27/04</div>
+            <div class="cal-week-theme">❤️ Emocional / Meme</div>
+          </div>
+          <div class="cal-entries">
+            <div class="cal-entry ce-meta"><div class="cal-entry-title">Meme — Conta de verão 😭</div><div class="cal-entry-type">Meta · Feed</div></div>
+            <div class="cal-entry ce-video"><div class="cal-entry-title">Motion 15s — Reação choque</div><div class="cal-entry-type">Shorts · TikTok</div></div>
+            <div class="cal-entry ce-linkedin"><div class="cal-entry-title">Eletrificação dos lares</div><div class="cal-entry-type">LinkedIn</div></div>
+            <div class="cal-entry ce-blog"><div class="cal-entry-title">Post Blog #4 · Air fryer</div><div class="cal-entry-type">settaenergia.com</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONTENT PLAN ===== -->
+  <div class="page" id="page-plan">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Plano de Conteúdo — <span class="text-orange" id="plan-month">Abril 2025</span></div>
+          <div class="section-sub">12 criativos · Briefs detalhados · Checklist + links do SharePoint</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="exportChecklist()">Exportar checklist</button>
+        </div>
+      </div>
+      <div id="weeks-container"></div>
+    </div>
+  </div>
+
+  <!-- ===== AGENTS ===== -->
+  <div class="page" id="page-agents">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Agentes <span class="text-orange">IA</span></div>
+          <div class="section-sub">Selecione um agente e converse em tempo real</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span id="api-status-badge" style="font-size:11px;font-weight:600">○ Verificando servidor…</span>
+          <button class="btn btn-ghost" onclick="refreshBackendStatus(true)">Verificar conexão</button>
+        </div>
+      </div>
+
+      <div class="agents-grid" id="agents-grid">
+        <div class="agent-card selected" onclick="selectAgent(0)">
+          <span class="agent-emoji">🎨</span>
+          <div class="agent-name">Designer</div>
+          <div class="agent-role">KV, layouts, branding</div>
+        </div>
+        <div class="agent-card" onclick="selectAgent(1)">
+          <span class="agent-emoji">📱</span>
+          <div class="agent-name">Social Media</div>
+          <div class="agent-role">Copies, CTAs, formatos</div>
+        </div>
+        <div class="agent-card" onclick="selectAgent(2)">
+          <span class="agent-emoji">🧩</span>
+          <div class="agent-name">UI/UX</div>
+          <div class="agent-role">Interfaces, conversão</div>
+        </div>
+        <div class="agent-card" onclick="selectAgent(3)">
+          <span class="agent-emoji">🎬</span>
+          <div class="agent-name">Motion</div>
+          <div class="agent-role">Roteiros, animações 15s</div>
+        </div>
+        <div class="agent-card" onclick="selectAgent(4)">
+          <span class="agent-emoji">📊</span>
+          <div class="agent-name">Marketing</div>
+          <div class="agent-role">Performance, funil, ads</div>
+        </div>
+      </div>
+
+      <div class="chat-area">
+        <div class="chat-header">
+          <div class="chat-agent-avatar" id="chat-avatar">🎨</div>
+          <div>
+            <div class="chat-agent-name" id="chat-agent-name">Agente Designer</div>
+            <div class="chat-agent-status">● Online — Setta Energia</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg msg-agent">
+            <div class="msg-bubble">Olá, Cássio! 👋 Sou o Designer da equipe Setta. Estou aqui para ajudar com conceitos visuais, layouts, KV e criativos de performance. O que vamos criar hoje?</div>
+            <div class="msg-meta">Designer · agora</div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea class="chat-input" id="chat-input" placeholder="Fale com o agente..." rows="1" onkeydown="handleChatKey(event)"></textarea>
+          <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CREATION ===== -->
+  <div class="page" id="page-creation">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Criar <span class="text-orange">Conteúdo</span></div>
+          <div class="section-sub">Gere copies, criativos e roteiros com IA — escolha o tipo de conteúdo</div>
+        </div>
+      </div>
+
+      <div class="creation-types">
+        <div class="creation-card" onclick="navigate('agents');selectAgent(1)">
+          <div class="creation-icon">📱</div>
+          <div class="creation-name">Copy & Social Media</div>
+          <div class="creation-desc">Headlines, legendas, CTAs e copies para Meta, TikTok e LinkedIn</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto">Abrir agente →</button>
+        </div>
+        <div class="creation-card" onclick="navigate('agents');selectAgent(0)">
+          <div class="creation-icon">🎨</div>
+          <div class="creation-name">Brief de Design</div>
+          <div class="creation-desc">Diretrizes de layout, tipografia, cores e elementos visuais para os criativos</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto">Abrir agente →</button>
+        </div>
+        <div class="creation-card" onclick="navigate('agents');selectAgent(3)">
+          <div class="creation-icon">🎬</div>
+          <div class="creation-name">Roteiro Motion 15s</div>
+          <div class="creation-desc">Cenas, animações e trilha para Reels, Shorts e TikTok com hook nos 3s</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto">Abrir agente →</button>
+        </div>
+        <div class="creation-card" onclick="navigate('approval');generateApproval()">
+          <div class="creation-icon">⚡</div>
+          <div class="creation-name">Meta Ad Completo</div>
+          <div class="creation-desc">Gera headline, subheadline, legenda e CTA prontos para aprovação</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto">Gerar agora →</button>
+        </div>
+        <div class="creation-card" onclick="navigate('blog');generateBlogPost()">
+          <div class="creation-icon">✍️</div>
+          <div class="creation-name">Post de Blog</div>
+          <div class="creation-desc">Post SEO-friendly conectando temas atuais com energia solar da Setta</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto">Gerar post →</button>
+        </div>
+        <div class="creation-card" onclick="navigate('agents');selectAgent(4)">
+          <div class="creation-icon">📊</div>
+          <div class="creation-name">Estratégia de Campanha</div>
+          <div class="creation-desc">Público-alvo, segmentação, métricas e estratégia de distribuição</div>
+          <button class="btn btn-primary" style="width:100%;margin-top:auto">Abrir agente →</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:2rem">
+        <div class="card-title">💡 Prompt rápido — Gere um criativo agora</div>
+        <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+          <div class="form-group" style="flex:1;margin-bottom:0;min-width:280px">
+            <label class="form-label">Contexto / Briefing</label>
+            <textarea class="form-input" id="quick-prompt" rows="2" placeholder="Ex: Carrossel para Meta sobre quebra de objeção da instalação. Público: classe B, 35–50 anos. Tom: direto e objetivo."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">Agente</label>
+            <select class="form-input" id="quick-agent-select" style="height:44px">
+              <option value="0">🎨 Designer</option>
+              <option value="1">📱 Social Media</option>
+              <option value="2">🧩 UI/UX</option>
+              <option value="3">🎬 Motion</option>
+              <option value="4">📊 Marketing</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="height:44px;padding:0 1.5rem" onclick="quickGenerate()">⚡ Gerar</button>
+        </div>
+        <div id="quick-result" style="margin-top:1.25rem;display:none">
+          <div class="brief-section" style="margin:0">
+            <div class="brief-section-title">Resultado</div>
+            <div id="quick-result-text" style="font-size:13px;line-height:1.7;color:var(--text-secondary);white-space:pre-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== REFERENCES ===== -->
+  <div class="page" id="page-references">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Referências & <span class="text-orange">Trends</span></div>
+          <div class="section-sub">Inspiração visual, tendências, memes e benchmark de concorrentes</div>
+        </div>
+      </div>
+
+      <div class="ref-tabs">
+        <button class="ref-tab active" data-tab="visual" onclick="renderReferences('visual')">🎨 Referências Visuais</button>
+        <button class="ref-tab" data-tab="trends" onclick="renderReferences('trends')">📈 Trends em Alta</button>
+        <button class="ref-tab" data-tab="memes" onclick="renderReferences('memes')">😂 Memes & Humor</button>
+        <button class="ref-tab" data-tab="benchmark" onclick="renderReferences('benchmark')">🏆 Benchmark</button>
+      </div>
+
+      <div id="ref-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== APPROVAL ===== -->
+  <div class="page" id="page-approval">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Painel de <span class="text-orange">Aprovação</span></div>
+          <div class="section-sub">Conteúdos gerados pela IA aguardando sua aprovação</div>
+        </div>
+        <button class="btn btn-primary" onclick="generateApproval()">+ Gerar novo conteúdo</button>
+      </div>
+      <div id="approval-list">
+        <div style="text-align:center;padding:3rem;color:var(--text-muted);font-size:13px">
+          Clique em "Gerar novo conteúdo" para que a IA crie um criativo para aprovação.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BLOG ===== -->
+  <div class="page" id="page-blog">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Blog — <span class="text-orange">settaenergia.com</span></div>
+          <div class="section-sub">4 posts/mês · Energia solar + temas atuais · SEO-friendly</div>
+        </div>
+        <button class="btn btn-primary" onclick="generateBlogPost()">+ Gerar post com IA</button>
+      </div>
+      <div class="blog-grid" id="blog-grid"></div>
+
+      <div class="card" id="blog-editor" style="display:none">
+        <div class="card-title">
+          Editor de Post
+          <span style="cursor:pointer;font-size:12px;color:var(--text-muted)" onclick="closeBlogEditor()">✕ fechar</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Título</label>
+          <input type="text" class="form-input" id="blog-edit-title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Conteúdo (Markdown)</label>
+          <textarea class="form-input form-textarea" id="blog-edit-content" style="min-height:400px;font-family:monospace;font-size:13px"></textarea>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="saveBlogPost()">Salvar rascunho</button>
+          <button class="btn btn-approve" onclick="publishBlogPost()">✓ Marcar publicado</button>
+          <button class="btn btn-ghost" onclick="closeBlogEditor()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SHAREPOINT ===== -->
+  <div class="page" id="page-sharepoint">
+    <div style="padding:2rem">
+      <div class="section-header">
+        <div>
+          <div class="section-title">SharePoint — <span class="text-orange">Arquivos</span></div>
+          <div class="section-sub">Links das pastas por semana e entrega</div>
+        </div>
+      </div>
+      <div class="sp-grid" id="sp-grid"></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ===== MODAL MÊS ===== -->
+<div class="modal-overlay" id="month-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Selecionar mês</div>
+      <button class="modal-close" onclick="closeMonthModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="month-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL BRIEF ===== -->
+<div class="modal-overlay" id="brief-modal">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <div class="modal-title" id="brief-modal-title">Brief do Criativo</div>
+      <button class="modal-close" onclick="closeBriefModal()">✕</button>
+    </div>
+    <div class="modal-body" id="brief-modal-body" style="max-height:75vh;overflow-y:auto;padding:1.5rem">
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✓ <span id="toast-msg">Salvo</span></div>
+
+<script src="data.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
